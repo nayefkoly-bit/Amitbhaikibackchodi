@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise For Amit!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: #080808;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* প্রিমিয়াম গ্লাস কার্ড */
+        .gift-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.2);
+            max-width: 420px;
+            width: 90%;
+            border-top: 1px solid rgba(255, 0, 127, 0.5);
+        }
+
+        h2 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 35px;
+            letter-spacing: 2px;
+            color: #ff007f;
+            text-shadow: 0 0 10px #ff007f;
+            margin-bottom: 10px;
+        }
+
+        .gift-img {
+            width: 120px;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 10px #00d4ff);
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        p {
+            font-weight: 300;
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        /* স্লিম এবং সুন্দর বাটন */
+        .claim-btn {
+            background: transparent;
+            color: #00d4ff;
+            border: 1px solid #00d4ff;
+            padding: 12px 35px;
+            font-size: 16px;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.4s;
+            text-transform: uppercase;
+        }
+
+        .claim-btn:hover {
+            background: #00d4ff;
+            color: #000;
+            box-shadow: 0 0 25px #00d4ff;
+            transform: scale(1.05);
+        }
+
+        /* টেক্সট ডিসপ্লে এরিয়া */
+        #joke-display {
+            margin-top: 35px;
+            font-size: 19px;
+            font-weight: 500;
+            color: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(255, 0, 127, 0.1);
+            display: none;
+            border-left: 4px solid #ff007f;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gift-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2143/2143150.png" class="gift-img" alt="Gift">
+        <h2>HEY AMIT! 🎁</h2>
+        <p>You have a personalized gift waiting for you. Click below to reveal!</p>
+        
+        <button class="claim-btn" onclick="speakAndShow()">CLAIM YOUR GIFT</button>
+
+        <div id="joke-display"></div>
+    </div>
+
+    <script>
+        const jokes = [
+            "Amit, tu toh aalu jaisa hai, kahin bhi set ho jata hai! 😂🥔",
+            "Bhagwan ne tujhe akal toh di thi, par tu lena bhul gaya! 🤣🧠❌",
+            "Amit bhai, teri shakal dekh kar toh mirchi bhi meethi ho jaye! 😂🌶️",
+            "Duniya mein teen tarah ke log hote hain: Achhe, Bure, aur fir aate hain AMIT! 🤣👑",
+            "Amit ki dosti, jaise saste nashe ki masti! 😂🌀",
+            "Sher kitna bhi budha ho jaye, Amit toh gadha hi rahega! 🤣🐴"
+        ];
+
+        function speakAndShow() {
+            const display = document.getElementById('joke-display');
+            const randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
+            
+            // টেক্সট দেখানো
+            display.innerHTML = randomJoke;
+            display.style.display = 'block';
+
+            // এআই মেয়ের ভয়েস (TTS)
+            const speech = new SpeechSynthesisUtterance();
+            speech.text = randomJoke;
+            speech.lang = 'hi-IN'; // হিন্দি ভয়েস
+            speech.rate = 1.0;     // স্পিড
+            speech.pitch = 1.2;    // মেয়ের ভয়েস করার জন্য পিচ একটু বেশি
+            
+            // ভয়েস সিলেকশন
+            const voices = window.speechSynthesis.getVoices();
+            const femaleVoice = voices.find(voice => voice.name.includes('Google') && voice.name.includes('Female')) || voices[0];
+            speech.voice = femaleVoice;
+
+            window.speechSynthesis.speak(speech);
+        }
+    </script>
+
+</body>
+</html>
